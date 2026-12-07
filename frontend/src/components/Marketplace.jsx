@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { api } from '../services/api.js';
+import { api, urlImagem } from '../services/api.js';
 
 export const brl = (valor) => Number(valor || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const dataBr = (valor) => valor.slice(0, 10).split('-').reverse().join('/');
@@ -51,7 +51,7 @@ export function Catalogo({ categorias, revisao, abrir }) {
     <Estado {...estado} />
     {estado.dados?.length === 0 && <p className="empty">Nenhuma ferramenta encontrada. Experimente outros filtros ou anuncie uma ferramenta.</p>}
     <div className="tool-grid">{estado.dados?.map((item) => <article className="tool-card" key={item.id}>
-      <img src={item.imagemUrl} alt={item.titulo} />
+      <img src={urlImagem(item.imagemUrl)} alt={item.titulo} />
       <div className="tool-content"><p className="eyebrow">{item.categoria.nome}</p><h3>{item.titulo}</h3>
         <p>{item.bairro} · {item.cidade}</p><p className="price">{item.modalidade === 'EMPRESTIMO' ? 'Grátis · mesma data' : `${brl(item.precoDiaria)} / dia`}</p>
         <button onClick={() => abrir(item.id)}>Ver detalhes</button></div>
@@ -108,7 +108,7 @@ export function FormularioFerramenta({ categorias, usuarioId, item, salvo }) {
           }
           setArquivo(escolhido || null);
         }} /><span className="muted">Uma única capa, JPG, PNG ou WebP de até 5 MB. Na edição, deixe sem novo arquivo para manter a capa atual.</span></label>}
-      {previa && <div className="full cover-preview"><img src={previa} alt="Prévia da capa do anúncio" /></div>}
+      {previa && <div className="full cover-preview"><img src={urlImagem(previa)} alt="Prévia da capa do anúncio" /></div>}
       {campo('logradouro', 'Rua', { maxLength: 200 })}{campo('numero', 'Número (ou s/n)', { maxLength: 20 })}
       {campo('bairro', 'Bairro', { maxLength: 100 })}{campo('cidade', 'Cidade', { maxLength: 100 })}
       {campo('uf', 'UF', { minLength: 2, maxLength: 2, placeholder: 'SC' })}{campo('cep', 'CEP', { maxLength: 9, placeholder: '00000-000' })}
@@ -128,7 +128,7 @@ export function Detalhes({ id, usuarioId, revisao, atualizado }) {
   if (!item) return <Estado {...estado} />;
   const gratis = item.modalidade === 'EMPRESTIMO';
   const diarias = inicio && fim ? Math.round((Date.parse(fim) - Date.parse(inicio)) / 86400000) + 1 : 0;
-  return <section className="detail"><img className="detail-image" src={item.imagemUrl} alt={item.titulo} />
+  return <section className="detail"><img className="detail-image" src={urlImagem(item.imagemUrl)} alt={item.titulo} />
     <div><p className="eyebrow">{item.categoria.nome}</p><h2>{item.titulo}</h2><p className="description">{item.descricao}</p>
       <p>{item.bairro} · {item.cidade}</p><p>Proprietário: {item.proprietario.nome}</p>
       <p className="price">{gratis ? 'Grátis · retirada e devolução na mesma data' : `${brl(item.precoDiaria)} por diária`}</p>
