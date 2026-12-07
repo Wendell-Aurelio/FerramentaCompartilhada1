@@ -33,7 +33,7 @@ export default function App() {
   return (
     <div className="page">
       <header className="header">
-        <a className="brand" href="/" aria-label="FerramentaCompartilhada — início">
+       <a className="brand" href={import.meta.env.BASE_URL} aria-label="FerramentaCompartilhada — início">
           <span className="brand-mark" aria-hidden="true">FC</span>
           <span>Ferramenta<span className="brand-accent">Compartilhada</span></span>
         </a>
