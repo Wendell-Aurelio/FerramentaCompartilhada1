@@ -6,6 +6,21 @@ import { pastaUploads } from './middlewares/capa.js';
 const app = express();
 
 app.disable('x-powered-by');
+const origensPermitidas = (process.env.CORS_ORIGIN || '').split(',').map((o) => o.trim().replace(/\/+$/, '')).filter(Boolean);
+if (origensPermitidas.length) {
+  app.use((req, res, next) => {
+    const origem = req.headers.origin;
+    if (origem && origensPermitidas.includes(origem)) {
+      res.setHeader('Access-Control-Allow-Origin', origem);
+      res.setHeader('Vary', 'Origin');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, x-usuario-demo');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
+      res.setHeader('Access-Control-Max-Age', '600');
+      if (req.method === 'OPTIONS') return res.sendStatus(204);
+    }
+    next();
+  });
+}
 app.use(express.json());
 app.use('/uploads', express.static(pastaUploads));
 
